@@ -1,0 +1,80 @@
+<nav class="navbar navbar-dark fixed-top">
+  <div class="container-fluid">
+    <!-- <a class="navbar-brand" href="#">Ansar Nassiha</a> -->
+    <a class="navbar-brand" routerLink="/home">
+      <img src="assets/logo-removebg-preview.png" alt="Ansar Nassiha Logo">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar" aria-controls="offcanvasDarkNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas offcanvas-end " tabindex="-1" id="offcanvasDarkNavbar" aria-labelledby="offcanvasDarkNavbarLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasDarkNavbarLabel">Ansar Nassiha</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" routerLink="/home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link"  routerLink="/livres" routerLinkActive="active">livres</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/causeries" routerLinkActive="active">Causeries</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" routerLink="/evenements" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Evenements
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" routerLink="/evenements/gamou">Gamou</a></li>
+              <li><a class="dropdown-item" routerLink="/evenements/magal-touba">Magal Touba</a></li>
+              <li><a class="dropdown-item" routerLink="/evenements/magal-darou">Magal Darou</a></li>
+              <li><a class="dropdown-item" routerLink="/evenements/kazzu-radiab">Kazzu Radiab</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#">Something else here</a></li>
+            </ul>
+          </li>
+        </ul>
+        <form class="d-flex mt-3" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn btn-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Zone de contenu principal -->
+<main class="main-content">
+  <!-- C'est ici que s'affichent tous vos composants selon la route -->
+  <router-outlet>
+
+   
+  </router-outlet>
+</main>
+
+
+<!-- Footer (optionnel) -->
+<footer class="backgr text-white py-4 mt-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6">
+        <h5>Ansar Nassiha</h5>
+        <p class="mb-0">Découvrez nos livres et causeries spirituelles.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <div class="social-links">
+          <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+          <a href="#" class="text-white me-3"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+        </div>
+        <small class="d-block mt-2">&copy; 2024 Ansar Nassiha. Tous droits réservés.</small>
+      </div>
+    </div>
+  </div>
+</footer>

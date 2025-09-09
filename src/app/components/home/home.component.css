@@ -1,0 +1,219 @@
+.carousel-height {
+    height: 700px; /* Ajustez cette valeur */
+    overflow: hidden;
+}
+
+.carousel-height .carousel-item  {
+    height: 700px;
+    object-fit: cover;
+    width: 100%;
+}
+
+
+
+
+/* home.component.css */
+
+/* Variables pour cohérence avec vos styles existants */
+:host {
+  --primary-color: rgba(3, 37, 8, 0.947);
+  --secondary-color: rgb(204, 158, 99);
+  --accent-color: #8fbc8f;
+  --text-dark: #333;
+  --bg-light: #f8f9fa;
+}
+
+.home-container {
+  width: 100%;
+}
+
+/* Section Hero */
+.hero-section {
+  background: var(--primary-color);
+  color: white;
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300"><path d="M0,256L48,240C96,224,192,192,288,192C384,192,480,224,576,234.7C672,245,768,235,864,218.7C960,203,1056,181,1152,176C1248,171,1344,181,1392,186.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z" fill="rgba(255,255,255,0.1)"/></svg>') no-repeat center bottom;
+  background-size: cover;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Section À propos */
+.about-section {
+  padding: 80px 0;
+  background: white;
+}
+
+/* Section des statistiques */
+.stats-section {
+  background: white;
+  padding: 60px 0;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  display: block;
+}
+
+.stat-label {
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+/* Section des cards */
+.section-cards {
+  padding: 80px 0;
+  background: var(--bg-light);
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 100%;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card-header {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  border: none;
+  padding: 20px;
+  text-align: center;
+}
+
+.card-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.card-body {
+  padding: 25px;
+  background: white;
+}
+
+/* Boutons */
+.btn-detail {
+  background: var(--primary-color);
+  border: none;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.btn-detail:hover {
+  background: var(--secondary-color);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Titres de section */
+.section-title {
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+}
+
+.text-center .section-title::after {
+  left: 50%;
+}
+
+.text-start .section-title::after {
+  left: 0;
+  transform: none;
+}
+
+/* Cards d'événements */
+.event-card {
+  transition: all 0.3s ease;
+}
+
+.event-card:hover {
+  background-color: rgba(204, 158, 99, 0.1) !important;
+  transform: translateX(5px);
+}
+
+/* Animations */
+.card {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 50px 0;
+  }
+  
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  
+  .section-cards {
+    padding: 50px 0;
+  }
+  
+  .stat-number {
+    font-size: 2.5rem;
+  }
+  
+  .card-icon {
+    font-size: 2.5rem;
+  }
+}

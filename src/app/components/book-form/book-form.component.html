@@ -1,0 +1,274 @@
+<div class="container mt-4">
+  <!-- En-tête -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2>{{ isEditMode ? 'Modifier le livre' : 'Ajouter un nouveau livre' }}</h2>
+        <button class="btn btn-outline-secondary" routerLink="/livres">
+          <i class="bi bi-arrow-left"></i> Retour à la liste
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alertes -->
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+    <i class="bi bi-check-circle"></i> {{ successMessage }}
+    <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+    <i class="bi bi-exclamation-triangle"></i> {{ errorMessage }}
+    <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow">
+        <div class="card-header">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-book"></i> 
+            {{ isEditMode ? 'Informations du livre' : 'Nouveau livre' }}
+          </h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="bookForm" (ngSubmit)="onSubmit()" novalidate>
+            
+            <!-- Titre -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="title" class="form-label">
+                  Titre <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="title"
+                  formControlName="title"
+                  [class.is-invalid]="isFieldInvalid('title')"
+                  placeholder="Entrez le titre du livre">
+                <div *ngIf="isFieldInvalid('title')" class="invalid-feedback">
+                  <div *ngIf="bookForm.get('title')?.errors?.['required']">
+                    Le titre est obligatoire.
+                  </div>
+                  <div *ngIf="bookForm.get('title')?.errors?.['minlength']">
+                    Le titre doit contenir au moins 2 caractères.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Auteur -->
+              <div class="col-md-6">
+                <label for="author" class="form-label">
+                  Auteur <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="author"
+                  formControlName="author"
+                  [class.is-invalid]="isFieldInvalid('author')"
+                  placeholder="Nom de l'auteur">
+                <div *ngIf="isFieldInvalid('author')" class="invalid-feedback">
+                  <div *ngIf="bookForm.get('author')?.errors?.['required']">
+                    L'auteur est obligatoire.
+                  </div>
+                  <div *ngIf="bookForm.get('author')?.errors?.['minlength']">
+                    Le nom de l'auteur doit contenir au moins 2 caractères.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prix et Quantité -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="price" class="form-label">
+                  Prix (FCFA) <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="price"
+                    formControlName="price"
+                    [class.is-invalid]="isFieldInvalid('price')"
+                    placeholder="0"
+                    min="0">
+                  <span class="input-group-text">FCFA</span>
+                </div>
+                <div *ngIf="isFieldInvalid('price')" class="invalid-feedback">
+                  <div *ngIf="bookForm.get('price')?.errors?.['required']">
+                    Le prix est obligatoire.
+                  </div>
+                  <div *ngIf="bookForm.get('price')?.errors?.['min']">
+                    Le prix doit être supérieur à 0.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="quantity" class="form-label">
+                  Quantité en stock <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="quantity"
+                  formControlName="quantity"
+                  [class.is-invalid]="isFieldInvalid('quantity')"
+                  placeholder="0"
+                  min="0">
+                <div *ngIf="isFieldInvalid('quantity')" class="invalid-feedback">
+                  <div *ngIf="bookForm.get('quantity')?.errors?.['required']">
+                    La quantité est obligatoire.
+                  </div>
+                  <div *ngIf="bookForm.get('quantity')?.errors?.['min']">
+                    La quantité doit être supérieure ou égale à 0.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Date de publication -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="publishingDate" class="form-label">
+                  Date de publication <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="publishingDate"
+                  formControlName="publishingDate"
+                  [class.is-invalid]="isFieldInvalid('publishingDate')">
+                <div *ngIf="isFieldInvalid('publishingDate')" class="invalid-feedback">
+                  <div *ngIf="bookForm.get('publishingDate')?.errors?.['required']">
+                    La date de publication est obligatoire.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Disponibilité -->
+              <div class="col-md-6">
+                <label class="form-label">Disponibilité</label>
+                <div class="form-check form-switch mt-2">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="available"
+                    formControlName="available">
+                  <label class="form-check-label" for="available">
+                    {{ bookForm.get('available')?.value ? 'Disponible' : 'Non disponible' }}
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Description (optionnelle) -->
+            <div class="row mb-3">
+              <div class="col-12">
+                <label for="description" class="form-label">Description</label>
+                <textarea
+                  class="form-control"
+                  id="description"
+                  rows="3"
+                  formControlName="description"
+                  placeholder="Description du livre (optionnelle)"></textarea>
+              </div>
+            </div>
+
+            <!-- URL de l'image (optionnelle) -->
+            <div class="row mb-4">
+              <div class="col-md-8">
+                <label for="imageUrl" class="form-label">URL de l'image</label>
+                <input
+                  type="url"
+                  class="form-control"
+                  id="imageUrl"
+                  formControlName="imageUrl"
+                  placeholder="https://exemple.com/image.jpg">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Aperçu</label>
+                <div class="border rounded p-2 text-center" style="height: 100px;">
+                  <img
+                    *ngIf="bookForm.get('imageUrl')?.value; else noImage"
+                    [src]="bookForm.get('imageUrl')?.value"
+                    alt="Aperçu"
+                    class="img-fluid"
+                    style="max-height: 80px;"
+                    (error)="onImageError($event)">
+                  <ng-template #noImage>
+                    <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
+                    <br>
+                    <small class="text-muted">Aucune image</small>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+
+            <!-- Boutons d'action -->
+            <div class="row">
+              <div class="col-12">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary me-2"
+                      routerLink="/livres">
+                      <i class="bi bi-x-circle"></i> Annuler
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-outline-warning"
+                      (click)="resetForm()">
+                      <i class="bi bi-arrow-clockwise"></i> Réinitialiser
+                    </button>
+                  </div>
+                  
+                  <div>
+                    <button
+                      *ngIf="isEditMode"
+                      type="button"
+                      class="btn btn-outline-danger me-2"
+                      (click)="deleteBook()"
+                      [disabled]="loading">
+                      <i class="bi bi-trash"></i> Supprimer
+                    </button>
+                    <button
+                      type="submit"
+                      class="btn btn-primary"
+                      [disabled]="bookForm.invalid || loading">
+                      <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                      <i *ngIf="!loading" class="bi" [class.bi-plus-circle]="!isEditMode" [class.bi-check-circle]="isEditMode"></i>
+                      {{ isEditMode ? 'Mettre à jour' : 'Ajouter le livre' }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Informations d'aide
+  <div class="row mt-4" *ngIf="!isEditMode">
+    <div class="col-12">
+      <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i>
+        <strong>Conseils :</strong>
+        <ul class="mb-0 mt-2">
+          <li>Les champs marqués d'un <span class="text-danger">*</span> sont obligatoires.</li>
+          <li>Utilisez une URL d'image accessible publiquement pour l'aperçu.</li>
+          <li>La date de publication est utilisée pour déterminer les nouveautés.</li>
+          <li>La disponibilité peut être modifiée selon le stock.</li>
+        </ul>
+      </div>
+    </div> -->
+  <!-- </div> -->
+</div>

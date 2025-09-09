@@ -1,0 +1,312 @@
+/* Styles pour la page de détails du livre */
+
+/* Container pour l'image du livre */
+.book-image-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.book-cover {
+  max-height: 500px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.book-cover:hover {
+  transform: scale(1.05);
+}
+
+/* Styles pour les badges sur l'image */
+.position-absolute .badge {
+  animation: pulse 2s infinite;
+  backdrop-filter: blur(10px);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Styles pour le titre principal */
+.display-5 {
+  font-weight: 700;
+  color: #2c3e50;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.lead {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* Styles pour les cartes de prix et stock */
+.card {
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card.bg-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.card.bg-success {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+}
+
+.card.bg-warning {
+  background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%) !important;
+}
+
+.card.bg-danger {
+  background: linear-gradient(135deg, #dc3545 0%, #e91e63 100%) !important;
+}
+
+/* Styles pour les informations détaillées */
+.info-item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Styles pour la description */
+.description-content {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+/* Styles pour les statistiques */
+.stat-item {
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: scale(1.05);
+}
+
+.stat-item h4 {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Styles pour les boutons d'action */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
+
+.btn-lg {
+  padding: 0.75rem 2rem;
+  font-size: 1.1rem;
+}
+
+/* Styles pour le dropdown d'actions */
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+.dropdown-item {
+  transition: all 0.2s ease;
+  border-radius: 5px;
+  margin: 2px 5px;
+}
+
+.dropdown-item:hover {
+  background-color: #667eea;
+  color: white;
+  transform: translateX(5px);
+}
+
+.dropdown-item.text-danger:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* Styles pour les suggestions */
+.suggestions .card {
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.suggestions .card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.suggestions .card-img-top {
+  transition: all 0.3s ease;
+}
+
+.suggestions .card:hover .card-img-top {
+  transform: scale(1.1);
+}
+
+/* Styles pour les badges de statut */
+.badge {
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
+/* Styles pour le code d'ID */
+code {
+  background-color: #f8f9fa;
+  color: #e83e8c;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+/* Animation pour les éléments qui apparaissent */
+.container > .row {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Styles pour le loading */
+.spinner-border {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .display-5 {
+    font-size: 2rem;
+  }
+  
+  .book-cover {
+    max-height: 300px;
+  }
+  
+  .btn-lg {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .d-flex.gap-2 {
+    flex-direction: column;
+    gap: 0.5rem !important;
+  }
+  
+  .stat-item h4 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .book-image-container {
+    margin-bottom: 2rem;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .info-item {
+    padding: 0.75rem 0;
+  }
+}
+
+/* Styles pour améliorer l'accessibilité */
+.btn:focus,
+.dropdown-toggle:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Animation pour les notifications */
+.alert {
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Styles pour les icônes */
+.bi {
+  margin-right: 0.5rem;
+}
+
+.card-title .bi {
+  color: #667eea;
+}
+
+/* Effet hover sur les cartes d'info */
+.card:not(.bg-primary):not(.bg-success):not(.bg-warning):not(.bg-danger):hover {
+  border-color: #667eea;
+}
+
+/* Style pour les liens actifs */
+a.btn:hover {
+  text-decoration: none;
+}
